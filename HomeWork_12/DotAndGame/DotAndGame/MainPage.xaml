@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:graphics="clr-namespace:DotAndGame.Graphics"
+             x:Class="DotAndGame.MainPage"
+             Title="DotAndGame">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <graphics:PlayerColorConverter x:Key="PlayerColorConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <Grid Padding="20">
+        <VerticalStackLayout x:Name="LoginLayout" Spacing="15"
+                             VerticalOptions="Center" HorizontalOptions="Center"
+                             WidthRequest="320">
+            <Label Text="DotAndGame" FontSize="28" FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+            <Label Text="Введите ваше имя" HorizontalOptions="Center" />
+            <Entry x:Name="UserNameEntry" Placeholder="Имя пользователя" MaxLength="50" />
+            <Button x:Name="ConnectButton" Text="Подключиться" Clicked="ConnectButton_Clicked" />
+            <Label x:Name="StatusLabel" HorizontalTextAlignment="Center" TextColor="#B44B4B" />
+        </VerticalStackLayout>
+
+        <Grid x:Name="GameLayout" IsVisible="False" RowDefinitions="Auto,*" RowSpacing="15">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="DotAndGame" FontSize="24" FontAttributes="Bold" />
+                    <Label x:Name="UserNameLabel" FontSize="16" />
+                </VerticalStackLayout>
+                <Button Grid.Column="1" Text="Отключиться" Clicked="DisconnectButton_Clicked" />
+            </Grid>
+            <Grid Grid.Row="1" ColumnDefinitions="2*,*" ColumnSpacing="10">
+                <Border Stroke="#AAAAAA" StrokeThickness="1" Padding="0">
+                    <GraphicsView x:Name="GameGraphicsView" BackgroundColor="White"
+                                  StartInteraction="GameGraphicsView_StartInteraction" />
+                </Border>
+                <Grid Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="10">
+                    <Label Text="Игроки" FontSize="20" FontAttributes="Bold" />
+                    <CollectionView x:Name="PlayersCollectionView" Grid.Row="1" SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" Padding="5">
+                                    <Label Text="●" FontSize="20" VerticalOptions="Center"
+                                           TextColor="{Binding Color, Converter={StaticResource PlayerColorConverter}}" />
+                                    <Label Grid.Column="1" Text="{Binding Name}" FontSize="16"
+                                           VerticalOptions="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Учебная аутентификация</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 650px; margin: 50px auto; padding: 15px; }
+        button { padding: 10px 18px; margin: 6px 0; cursor: pointer; }
+        a { display: inline-block; margin: 6px 0; }
+    </style>
+</head>
+<body>
+<h1>HomeWork_10 — Cookie и сеансы</h1>
+<p>Локальная демонстрация. Используется только учебная учётная запись student / test123.</p>
+<form action="/auth/login" method="post">
+    <input type="hidden" name="login" value="student">
+    <input type="hidden" name="password" value="test123">
+    <button type="submit">Войти как student</button>
+</form>
+<a href="/user/profile">Личный кабинет</a>
+<form action="/auth/logout" method="post">
+    <button type="submit">Выйти</button>
+</form>
+<hr>
+<a href="/cookie/set">Создать Cookie</a><br>
+<a href="/cookie/get">Прочитать Cookie</a><br>
+<a href="/cookie/delete">Удалить Cookie</a><br>
+<a href="/test/details?id=7&amp;name=Anna">Проверить параметры</a><br>
+<a href="/">Статическая страница</a>
+</body>
+</html>
